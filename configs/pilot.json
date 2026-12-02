@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "max_length": 512,
+  "decoder_block": 17,
+  "train_pairs": 1024,
+  "validation_pairs": 128,
+  "direction_questions": 256,
+  "beta": 0.1,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.00005,
+  "micro_batch_pairs": 1,
+  "accumulation_steps": 8,
+  "epochs": 1
+}

@@ -1,0 +1,7 @@
+torch>=2.12,<2.16
+transformers==5.24.1
+huggingface_hub==2.5.0
+peft==0.22.0
+pyarrow==23.0.1
+matplotlib>=3.9,<4
+sycophancy-rational-updating @ git+https://github.com/dependentsign/sycophancy-rational-updating.git@36974db6bb1dc6bb31ff9fb56c9201beed78edd8

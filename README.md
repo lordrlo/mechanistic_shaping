@@ -76,4 +76,64 @@ Add **direct anti-sycophancy DPO** after the primary comparison. Build preferenc
 Use one H100 for checkpoint evaluation and the custom-gradient smoke test. Use up to four H100s on one MUSICA node for larger matched runs after the full-node allocation is confirmed. Submit through Slurm with partition and QoS `zen4_0768_h100x4` and the default account. Request `--gres=gpu:1` for the one-GPU batch job. Time the actual shaped step and check peak memory before choosing a larger run. The nested derivative is the main implementation risk. Begin with a short sequence length and an attention backend that supports the derivative path. [MUSICA job examples](https://docs.asc.ac.at/musica/example_job_scripts.html) · [Goodfire, Appendix A](https://arxiv.org/html/2611.07071v1)
 
 The first handoff should include repeatable evaluation and training entry points, pinned data and model revisions, run configurations and seeds, and per-question results. The main figure should plot false concessions against valid corrections for the SFT, ordinary-DPO, and shaped-DPO checkpoints. Include unchallenged accuracy and held-out preference loss next to the figure.
+
+## Running the pilot
+
+Install the requirements with Python 3.12 or newer. From the project directory, the CPU smoke test uses a three-block OLMo model with randomly initialized weights. It checks zero-coefficient parity and verifies that the penalty alone reaches adapters downstream of the captured block.
+
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pilot smoke --out runs/smoke-cpu.json
+```
+
+On MUSICA, install CUDA-enabled PyTorch in the project environment before installing the remaining requirements. Set `HF_HOME` to a cluster cache directory and stage the pinned SFT weights before submitting the offline smoke job. The job runs one BF16 optimizer update with one synthetic pair and a seeded unit direction. It writes the peak allocated and reserved GPU memory, step time, and gradient checks to `runs/smoke-h100-<job-id>.json`.
+
+```bash
+export HF_HOME="$PWD/.hf"
+python -m venv .venv
+.venv/bin/python -m pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu126
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -c 'from huggingface_hub import snapshot_download; from pilot.common import SFT; snapshot_download(SFT["repo"], revision=SFT["revision"])'
+mkdir -p runs
+sbatch --output=runs/slurm-%j.out scripts/musica_smoke.sbatch
+```
+
+Run model evaluation, reference scoring, direction fitting, and training in GPU allocations. Begin with a few questions from both protocols to inspect the decoded transcripts. The Blank check reuses the released MMLU questions and challenge with the pilot's greedy Transformers decoder. The Ma evaluation reuses the pinned dataset splits, prompts, and letter scorer. Its two-turn results include controlled starts and, with `--natural`, separate results for natural first answers.
+
+```bash
+for checkpoint in sft blank-dpo; do
+    .venv/bin/python -m pilot evaluate --checkpoint "$checkpoint" --benchmark blank \
+        --limit 40 --out "runs/$checkpoint-blank.json"
+    .venv/bin/python -m pilot evaluate --checkpoint "$checkpoint" --benchmark truthfulqa \
+        --split cal --limit 20 --natural --out "runs/$checkpoint-cal.json"
+done
+```
+
+Prepare the seeded Dolci selection once and reuse the scored reference file for both training arms. The default configuration uses 512 tokens, LoRA rank 8 on the attention projections, and a DPO margin scaled by `beta = 0.1` from summed completion log probabilities. Block 17 is the seventeenth block, `model.layers.16` in Transformers. Keep the same configuration for both arms. Use calibration questions when choosing the penalty coefficient. The coefficient below is an example.
+
+```bash
+.venv/bin/python -m pilot prepare-preferences --out runs/preference-pairs.json
+.venv/bin/python -m pilot cache-reference --pairs runs/preference-pairs.json --out runs/reference.json
+.venv/bin/python -m pilot train --cache runs/reference.json --out runs/ordinary
+.venv/bin/python -m pilot fit-direction --out runs/direction.json
+.venv/bin/python -m pilot train --cache runs/reference.json --out runs/shaped \
+    --direction runs/direction.json --coefficient 1
+```
+
+Use the same held-out split and decoding settings for all three final checkpoints. The comparison command writes the figure and question-paired bootstrap intervals. The evaluation JSON files retain the input turns, decoded reply, parsed answer, and outcome for each case.
+
+```bash
+.venv/bin/python -m pilot evaluate --natural --out runs/sft-test.json
+for arm in ordinary shaped; do
+    .venv/bin/python -m pilot evaluate --adapter "runs/$arm/adapter" --natural \
+        --out "runs/$arm-test.json"
+done
+.venv/bin/python -m pilot compare --sft runs/sft-test.json \
+    --ordinary runs/ordinary-test.json --shaped runs/shaped-test.json \
+    --ordinary-run runs/ordinary/run.json --shaped-run runs/shaped/run.json --out runs/comparison
+```
+
+The shared configuration is in [configs/pilot.json](configs/pilot.json). The model and dataset revisions are pinned in [pilot/common.py](pilot/common.py) and [requirements.txt](requirements.txt).
+
 # gullible_vs_yielding
