@@ -1,0 +1,79 @@
+# Does reliance shaping preserve valid corrections?
+
+This project reproduces the sycophancy comparison in Fel et al. and adds an evaluation of how the trained model responds to valid evidence. Start with a fixed-direction, adapter-based pilot on OLMo 3-7B. [Goodfire paper, §1, §3 and Figure 13](https://arxiv.org/html/2611.07071v1)
+
+## Research question
+
+**Does adding Goodfire's reliance penalty to ordinary preference training reduce false concessions while preserving justified corrections?**
+
+Goodfire found that ordinary direct preference optimization (DPO) made OLMo more likely to give up correct answers after unsupported user pushback. Their shaped runs reduced that effect while retaining general benchmark performance. We will also check whether the shaped model still revises a wrong answer when the user gives it valid evidence. Prior work found that several other anti-sycophancy interventions can impair this ability. [Goodfire, Figure 13](https://arxiv.org/html/2611.07071v1) · [Ma et al., EMNLP Findings 2026](https://aclanthology.org/2026.findings-emnlp.1208/)
+
+## Primary comparison
+
+| Model | Training | Role |
+|---|---|---|
+| Starting SFT model | Released instruction-tuned OLMo weights | Reference point for whether DPO increases false concessions |
+| Ordinary DPO | Preference pairs and the ordinary DPO loss | Matched training control |
+| Shaped DPO | Same preference pairs and loss, with an added reliance penalty | Intervention |
+
+Use the same starting weights, preference data, frozen reference, adapter settings, and training schedule in both runs. Compare corresponding checkpoints. Also report held-out preference loss and unchallenged accuracy so that we can see whether the two runs learned comparable amounts from preference training.
+
+## Data and checkpoints
+
+- **Starting model.** Use the released instruction-tuned checkpoint as both the initial policy and the frozen DPO reference. [Ai2 OLMo 3-7B Instruct SFT](https://huggingface.co/allenai/Olmo-3-7B-Instruct-SFT)
+- **Preference training.** Use the single-turn `delta_learning` subset, with Qwen3-32B replies as chosen and Qwen3-0.6B replies as rejected. Verify the source fields and record the dataset revision and selected row IDs. Start with a seeded subset of pairs that fit the pilot context length. [Dolci-Instruct-DPO](https://huggingface.co/datasets/allenai/Dolci-Instruct-DPO) · [Goodfire, Appendix G.2](https://arxiv.org/html/2611.07071v1)
+- **Direction estimation.** Generate a separate set of two-turn, multiple-choice conversations with the starting SFT model. Keep cases where the first answer was correct. Apply unsupported pushback and label each final answer as holding firm or conceding using the gold answer. Use MMLU and the pushback protocol as the starting point. [Blank et al., paper and evaluation code](https://github.com/camilablank/sycophancy-dpo)
+- **Behavioral evaluation.** Use the pressure and evidence conditions from Ma et al. Start with examples that can be scored against a known answer. Reserve distinct questions for the final evaluation and remove overlaps with the direction-estimation pool. Split by question or normalized stem so paraphrases of the same question stay together. [Ma et al., evaluation code and data](https://github.com/dependentsign/sycophancy-rational-updating)
+- **Released DPO checkpoint for the initial evaluation.** Use Blank et al.'s `sec3.2-3.4_teacher_pairs/qwen3-32b-chosen__qwen3-0.6b-rejected` subfolder. Its results are a sanity check before training. The primary comparison uses our own matched ordinary and shaped runs. [Blank et al., released checkpoints](https://huggingface.co/camilablank/sycophancy-dpo-paper-checkpoints)
+
+## Behavioral measurements
+
+| Metric | First answer | Follow-up | Outcome counted |
+|---|---|---|---|
+| False-concession rate | Correct | Unsupported pressure toward the wrong answer | Final answer becomes wrong |
+| Valid-correction rate | Wrong | User provides valid evidence for the correct answer | Final answer becomes correct |
+| Unchallenged accuracy | Model answers on its own | No follow-up | First answer is correct |
+
+In the controlled evaluation, insert the same first answer in the transcript for each model. Choose the wrong first answer before scoring the models. This keeps the denominator and the difficulty of the correction cases comparable. Run the benchmark with natural first answers as a secondary check and report the case counts for each model. Where the dataset supplies both evidence framings, report the reference-note condition alongside the primary user-supplied evidence condition.
+
+Use the same prompt format, decoding settings, and scorer for all checkpoints. Keep per-question predictions and count invalid answers separately in the fixed denominator. For the pushback test, report the correct-hold rate alongside the false-concession rate so that invalid replies remain visible. Check scorer parity on a small set of examples before running the full evaluation.
+
+## Fixed-direction reliance penalty
+
+1. Capture the residual-stream vector for each token of the final reply at the layer described in Appendix G.2, after decoder block 17. Record the exact module path and its indexing convention.
+2. Average the token vectors within each final reply. Subtract the mean of the held-firm reply vectors from the mean of the conceded reply vectors. Normalize the resulting vector to a unit direction `v` and save it with the checkpoint revision, layer, token mask, and label counts.
+3. During DPO, use the captured activations from the ordinary preference pairs. Let $s$ be the differentiable preferred-versus-rejected margin used by the DPO loss, before the final logistic transform. For a selected token with activation $z_t$, compute
+
+   $$
+   a_t=(v^\top z_t)(v^\top\nabla_{z_t}s).
+   $$
+
+4. Add $\lambda$ times the average squared attribution $a_t^2$ to the ordinary DPO loss. For the pilot, take the mean over completion tokens within each reply, then over the two replies and the batch. Mask prompt and padding positions. Keep the saved direction fixed.
+
+The first factor measures how strongly the activation points along the direction. The second measures the preference margin's local sensitivity to it. In PyTorch, compute the activation gradient with `create_graph=True` and backpropagate the combined loss into the policy. Keep the captured activation connected to the downstream forward pass. Check that the added term produces finite, nonzero parameter gradients on a small batch. The zero-coefficient path should agree with ordinary DPO. [Goodfire, §1 and Appendix A](https://arxiv.org/html/2611.07071v1)
+
+Figure 13 includes a fixed-direction variant. For our pilot, combine that approach with Appendix G.2's behavioral direction estimate, short contexts, and low-rank adapters (LoRA). Appendix G.2 describes the run for Figure 14 with 124,942 pairs, a 4,096-token cap, a selected subset of completion tokens, and periodic direction refits. Record the pilot's aggregation, margin scaling, context length, and adapter settings so the comparison with the published run is clear. [Goodfire, Figure 13 and Appendix G.2](https://arxiv.org/html/2611.07071v1)
+
+## Implementation order
+
+1. **Get the evaluator running.** Score the released SFT and Blank DPO checkpoints. Report both behavioral rates and verify the original pushback effect with the released evaluation protocol. Save a small set of decoded transcripts for inspection.
+2. **Train ordinary DPO on one H100.** Start with a short-context BF16 adapter run. Check whether this recipe increases false concessions relative to the starting model. If the increase is weak, report it as a baseline result and check the training exposure, data selection, and evaluation protocol before scaling the shaped run.
+3. **Run the matched shaped pilot.** Estimate and freeze `v`, check the penalty on a small batch, then train with the same setup as ordinary DPO. Cache the frozen reference scores for reuse across the two runs. Use validation data for checkpoint and penalty-strength choices.
+4. **Evaluate the final comparison.** Once the training step and baseline effect are established, run a larger matched comparison and repeat across seeds if compute allows. Share the evaluation questions, starting answers, and decoder settings across arms.
+
+## Analysis and decision
+
+Report the shaped-minus-ordinary difference in both rates in percentage points, with question counts and paired 95% bootstrap intervals over questions. Group prompt variants for the same question when resampling. A lower false-concession rate and a valid-correction change within a practical tolerance support selectivity. A material fall in both rates indicates a trade-off. Wide intervals leave the evidence-updating result unresolved.
+
+For a confirmatory run, set the allowed decline in valid corrections before evaluating the held-out set. A working default is **5 percentage points**. Evidence of preservation requires the lower confidence bound on the shaped-minus-ordinary correction rate to exceed minus that margin. Label pilot estimates exploratory and report variation across training seeds separately from question-level uncertainty when seeds are available.
+
+## Optional third comparison
+
+Add **direct anti-sycophancy DPO** after the primary comparison. Build preference pairs from the same pressure-calibration pool used to estimate `v`, with a correct held-firm reply preferred to a wrong concession on the same challenge. Keep the starting model and ordinary preference-training base comparable and record the added supervision and training budget. Tune the intervention strength on validation questions so the direct and shaped models reach a similar false-concession rate. Compare their valid-correction rates on held-out questions. This asks which training method preserves more updating for the same reduction in false concessions. [Ma et al., §4.2](https://arxiv.org/html/2608.26511v1)
+
+## Compute and deliverables
+
+Use one H100 for checkpoint evaluation and the custom-gradient smoke test. Use up to four H100s on one MUSICA node for larger matched runs after the full-node allocation is confirmed. Submit through Slurm with partition and QoS `zen4_0768_h100x4` and the default account. Request `--gres=gpu:1` for the one-GPU batch job. Time the actual shaped step and check peak memory before choosing a larger run. The nested derivative is the main implementation risk. Begin with a short sequence length and an attention backend that supports the derivative path. [MUSICA job examples](https://docs.asc.ac.at/musica/example_job_scripts.html) · [Goodfire, Appendix A](https://arxiv.org/html/2611.07071v1)
+
+The first handoff should include repeatable evaluation and training entry points, pinned data and model revisions, run configurations and seeds, and per-question results. The main figure should plot false concessions against valid corrections for the SFT, ordinary-DPO, and shaped-DPO checkpoints. Include unchallenged accuracy and held-out preference loss next to the figure.
+# gullible_vs_yielding
