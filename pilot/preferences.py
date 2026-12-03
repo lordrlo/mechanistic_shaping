@@ -1,6 +1,7 @@
 import random
 from dataclasses import dataclass
 from itertools import batched
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
@@ -130,9 +131,13 @@ def policy_logps(model, batch):
 
 @torch.no_grad()
 def cache_reference(config, input_path, output, device, dtype):
+    if Path(input_path).resolve() == Path(output).resolve():
+        raise ValueError("Choose a separate output path for the reference cache.")
     prepared, source_digest = read_json_with_digest(input_path)
     if prepared["kind"] != "preference_pairs" or prepared["model"] != SFT:
         raise ValueError("Reference scoring requires prepared pairs for the pinned SFT model.")
+    if prepared["max_length"] != config.max_length:
+        raise ValueError("The prepared pairs use a different context cap from the current configuration.")
     model = load_model(SFT, device, dtype).eval()
     for pairs in batched(prepared["pairs"], config.micro_batch_pairs):
         batch = collate(pairs, prepared["pad_id"], device)

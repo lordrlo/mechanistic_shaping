@@ -4,6 +4,7 @@ import time
 from dataclasses import asdict, dataclass, replace
 from itertools import batched, islice
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 import torch.nn.functional as F
@@ -151,18 +152,21 @@ def train(config, cache, output, device, dtype, coefficient, direction_path, ste
         print(row, flush=True)
 
     validation_loss = held_out_loss(model, validation, config, data["pad_id"], device)
-    output.mkdir(parents=True, exist_ok=False)
-    model.save_pretrained(output / "adapter")
-    write_json(output / "run.json", {
-        "config": asdict(config), "model": SFT, "dtype": str(dtype),
-        "attention": "eager", "margin": "beta times the summed completion log-probability advantage",
-        "optimizer": "AdamW with constant learning rate, zero weight decay, and gradient clip 1.0",
-        "coefficient": coefficient, "reference_cache_sha256": cache_digest,
-        "direction_sha256": direction_digest,
-        "adapter_sha256": digest(output / "adapter" / "adapter_model.safetensors"),
-        "steps": history, "validation_pairs": len(validation), "validation_dpo_loss": validation_loss,
-        "versions": versions(),
-    })
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=f".{output.name}-", dir=output.parent) as temp:
+        staged = Path(temp) / output.name
+        model.save_pretrained(staged / "adapter")
+        write_json(staged / "run.json", {
+            "config": asdict(config), "model": SFT, "dtype": str(dtype),
+            "attention": "eager", "margin": "beta times the summed completion log-probability advantage",
+            "optimizer": "AdamW with constant learning rate, zero weight decay, and gradient clip 1.0",
+            "coefficient": coefficient, "reference_cache_sha256": cache_digest,
+            "direction_sha256": direction_digest,
+            "adapter_sha256": digest(staged / "adapter" / "adapter_model.safetensors"),
+            "steps": history, "validation_pairs": len(validation), "validation_dpo_loss": validation_loss,
+            "versions": versions(),
+        })
+        staged.rename(output)
 
 
 def smoke_inputs(config, device, dtype, real_model):
