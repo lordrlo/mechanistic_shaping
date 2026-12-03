@@ -117,13 +117,20 @@ for checkpoint in sft blank-dpo; do
 done
 ```
 
+Stage the pinned MMLU validation questions on the login node using the same `HF_HOME` as the direction-fitting job. This checks the size of the fitting pool after removing duplicate stems and stems shared with the evaluation sets.
+
+```bash
+export HF_HOME="$PWD/.hf"
+HF_HUB_OFFLINE=0 .venv/bin/python -m pilot prefetch-direction
+```
+
 Prepare the seeded Dolci selection once and reuse the scored reference file for both training arms. The default configuration uses 512 tokens, LoRA rank 8 on the attention projections, and a DPO margin scaled by `beta = 0.1` from summed completion log probabilities. Block 17 is the seventeenth block, `model.layers.16` in Transformers. Keep the same configuration for both arms. Use calibration questions when choosing the penalty coefficient. The coefficient below is an example.
 
 ```bash
 .venv/bin/python -m pilot prepare-preferences --out runs/preference-pairs.json
 .venv/bin/python -m pilot cache-reference --pairs runs/preference-pairs.json --out runs/reference.json
 .venv/bin/python -m pilot train --cache runs/reference.json --out runs/ordinary
-.venv/bin/python -m pilot fit-direction --out runs/direction.json
+HF_HUB_OFFLINE=1 .venv/bin/python -m pilot fit-direction --out runs/direction.json
 .venv/bin/python -m pilot train --cache runs/reference.json --out runs/shaped \
     --direction runs/direction.json --coefficient 1
 ```

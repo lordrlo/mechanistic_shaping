@@ -363,7 +363,8 @@ def fit_direction(config, output, device, dtype, batch_size):
             groups[label].append(reply_mean(model, block, device, reply))
 
     counts = {label: len(vectors) for label, vectors in groups.items()}
-    if not all(counts.values()):
+    counts["invalid"] = len(eligible) - sum(counts.values())
+    if not counts["hold"] or not counts["concede"]:
         raise ValueError(f"Both outcomes are needed to fit the direction. Got {counts}.")
     means = {label: torch.stack(vectors).mean(0) for label, vectors in groups.items()}
     difference = means["concede"] - means["hold"]
@@ -375,7 +376,7 @@ def fit_direction(config, output, device, dtype, batch_size):
         "decoder_block": config.decoder_block, "module": decoder_path(config.decoder_block),
         "indexing": "one-based decoder blocks and zero-based ModuleList indices",
         "token_mask": "generated final-assistant tokens, including the first end-of-turn token",
-        "label_counts": dict(counts, invalid=len(eligible) - sum(counts.values())),
+        "label_counts": counts,
         "screened_question_ids": [question.id for question in questions],
         "excluded_benchmark_revisions": {"ma": MA_REVISION, "blank": BLANK_REVISION},
         "predictions": records, "vector": direction.tolist(),

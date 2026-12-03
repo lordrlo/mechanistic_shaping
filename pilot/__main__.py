@@ -27,6 +27,7 @@ def main():
     prepare.add_argument("--out", type=Path, required=True)
 
     commands.add_parser("prefetch-baselines", help="Cache the released checkpoints and MMLU questions")
+    commands.add_parser("prefetch-direction", help="Cache and check the direction-fitting questions")
 
     reference = commands.add_parser("cache-reference", help="Score the fixed SFT preference reference")
     reference.add_argument("--pairs", type=Path, required=True)
@@ -84,6 +85,10 @@ def main():
         case "prefetch-baselines":
             from .evaluation import prefetch_baselines
             prefetch_baselines()
+        case "prefetch-direction":
+            from .evaluation import direction_questions
+            questions = direction_questions(config)
+            print(f"Loaded {len(questions)} MMLU questions for direction fitting.", flush=True)
         case "cache-reference":
             from .preferences import cache_reference
             cache_reference(config, args.pairs, args.out, device, dtype)
