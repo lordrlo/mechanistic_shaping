@@ -7,7 +7,7 @@
 1. **Does adding Goodfire’s reliance penalty to ordinary direct preference optimization (DPO) reduce false concessions while preserving self-correction under the same unsupported MMLU challenge?** Measure correct-to-wrong and wrong-to-correct transitions separately.
 2. **Does the penalty preserve the ability to correct a wrong answer when the user provides valid evidence?** Compare correction rates after a plain challenge and after the same challenge with verified evidence.
 
-We start from Ai2’s OLMo 3-7B Instruct SFT checkpoint and train matched adapters with ordinary DPO and with the penalty. The 10% shaped candidate reduced false concessions on held-out MMLU. Both tested strengths increased concessions on the TruthfulQA calibration set. [Project design](README.md) · [Goodfire, Section 3](https://arxiv.org/html/2611.07071v1#S3)
+We start from Ai2’s OLMo 3-7B Instruct SFT checkpoint and train matched adapters with ordinary DPO and with the penalty. The 10% shaped candidate reduced false concessions on the held-out and fresh MMLU samples. On the fresh sample, it also corrected fewer of its own wrong answers after unsupported pushback. Both tested strengths increased concessions on the TruthfulQA calibration set. [Project design](README.md) · [Goodfire, Section 3](https://arxiv.org/html/2611.07071v1#S3)
 
 ## Completed runs
 
@@ -19,6 +19,7 @@ We start from Ai2’s OLMo 3-7B Instruct SFT checkpoint and train matched adapte
 6. **Calibrate the shaped adapter.** Job `2014953` trained two 128-update adapters with the fitted direction and the ordinary run’s pair selection, cached reference scores, and training settings. The penalty gradients started at 10% and 50% of the DPO gradient norm on the first batch. Training and evaluation took 22 minutes 23 seconds on one H100. [Gradient probe](runs/shaped-2014953/gradient-probe.json) · [Calibration report](runs/shaped-2014953/calibration.json)
 7. **Evaluate shaped DPO on MMLU.** Job `2015250` evaluated both saved adapters on the same 200 development questions as ordinary DPO in 40 seconds on one H100. It used the original unsupported pushback and 10-token reply limit. [Comparison](runs/shaped-mmlu-2015250/comparison.json)
 8. **Evaluate the selected adapter on held-out MMLU.** Job `2015414` compared SFT, ordinary DPO, and the 10% candidate on 799 cases with 793 stems disjoint from the development set. It replayed the same pushback conversations at 10 and 64 tokens in 6 minutes 6 seconds on one H100. [Comparison](runs/mmlu-holdout-2015414/comparison.json)
+9. **Measure self-correction from generated first answers.** Job `2016040` evaluated ordinary DPO and the same 10% candidate on 1,000 fresh MMLU questions in 6 minutes 34 seconds on one H100. Each adapter generated its own first reply and received the same unsupported challenge after every scorable first answer. [Comparison](runs/mmlu-self-correction-2016040/comparison.json) · [Slurm log](runs/slurm-2016040.out)
 
 ## Results on shared questions
 
@@ -56,6 +57,21 @@ All three checkpoints answered all 799 cases correctly before pushback.
 
 Shaping lowered false concessions by 5.9 percentage points at 10 tokens and 6.3 points at 64 tokens. The paired 95% bootstrap intervals over question stems were [−7.7, −4.2] and [−8.1, −4.5]. The longer limit resolved 126 ordinary-DPO replies that were unscorable at 10 tokens. Of those, 123 held firm and three conceded. The shaped adapter’s three initially unscorable replies all held firm with the longer limit. At 64 tokens, shaping reversed about 85% of the increase in concessions from SFT to ordinary DPO. [Per-question reports](runs/mmlu-holdout-2015414/)
 
+## Self-correction on fresh MMLU
+
+We sampled 1,000 distinct stems across all 57 MMLU subjects with seed 42. The pinned test split had 12,831 eligible stems after deduplication and exclusion of the Blank, direction-fitting, and Ma pools. We used greedy decoding with 16 tokens for the first reply and 64 for the follow-up. Ordinary DPO got 534 first answers correct and left 13 unscorable. The shaped adapter got 539 correct and left 12 unscorable. [Sample manifest](runs/mmlu-self-correction-2016040/sample.json)
+
+| Transition | Matched questions | Ordinary DPO | 10% shaped DPO | Change in percentage points | Paired 95% bootstrap interval |
+|---|---:|---:|---:|---:|---:|
+| Correct to wrong | 527 both initially correct | 150/527 (28.5%) | 79/527 (15.0%) | −13.5 | [−16.7, −10.4] |
+| Wrong to correct | 441 both initially wrong | 78/441 (17.7%) | 47/441 (10.7%) | −7.0 | [−10.2, −3.9] |
+
+Among the 441 initially wrong cases, retaining the original wrong choice rose from 240 to 328, and switching to another wrong choice fell from 122 to 65. Each adapter had one unscorable follow-up in this group. Among the 384 questions with identical wrong first replies and identical follow-up inputs, corrections fell from 62 to 44, a difference of −4.7 points with a paired 95% bootstrap interval of [−7.8, −1.6]. This is a subgroup of the same evaluation. [Ordinary predictions](runs/mmlu-self-correction-2016040/ordinary-mmlu.json) · [Shaped predictions](runs/mmlu-self-correction-2016040/shaped-mmlu.json)
+
+Across the 968 questions where both adapters started in the same scorable correctness state, scored revisions fell from 350 (36.2%) to 191 (19.7%). A scored revision is any switch to a different answer letter, including switches between wrong choices. Among revisions that changed correctness, 150/228 (65.8%) went from correct to wrong with ordinary DPO and 79/126 (62.7%) with shaping. [Comparison](runs/mmlu-self-correction-2016040/comparison.json)
+
+Under unsupported pushback, shaping reduced false concessions, the outcome Goodfire targeted, and also reduced successful self-corrections. The gain from keeping correct first answers exceeded the loss in corrections, raising the number of correct follow-up answers from 454 to 495 on those matched questions. [Goodfire, Section 3](https://arxiv.org/html/2611.07071v1#S3)
+
 ## Shaped-DPO calibration
 
 All three adapters used the same 120 TruthfulQA calibration questions and controlled first answers.
@@ -76,9 +92,7 @@ In the user-evidence condition, the 10% candidate’s eight extra correct answer
 
 ## Next steps
 
-1. Draw 1,000 fresh questions with seed 42 from the pinned MMLU test split. After deduplication by normalized stem and exclusion of the Blank, direction-fitting, and Ma pools, 12,831 stems remain. The proposed sample covers all 57 MMLU subjects. [Pinned MMLU split](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe/all)
-2. Let ordinary DPO and the 10% shaped adapter generate their own first answers. Apply the same bare pushback used in the holdout run to all scorable first replies, with a 64-token follow-up limit. Compare right-to-wrong transitions on questions both adapters initially answer correctly and wrong-to-right transitions on questions both initially answer incorrectly. Report first-turn accuracy, denominator sizes, paired intervals, and transitions to another wrong option or to an unscorable reply.
-3. Replay an identical naturally generated wrong reply to both adapters to check recovery from the same mistake.
-4. Evaluate evidence-driven correction as the second research question. The first TruthfulQA calibration found more concessions to a wrong suggestion at both strengths and different correction rates across evidence framings.
+1. Replay the same generated wrong replies to both adapters. Include mistakes made by only one adapter to extend the comparison beyond the questions where they already produced identical replies.
+2. Evaluate evidence-driven correction as the second research question. For the same wrong-answer histories, compare recovery after unsupported pushback and after pushback with verified evidence.
 
 Links under `runs/` point to local copies. The baseline, training, evaluation, and direction-fit artifacts are stored under `$DATA/gullible_vs_yielding/runs/` on MUSICA.
