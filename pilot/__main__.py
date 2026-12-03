@@ -26,6 +26,8 @@ def main():
     prepare = commands.add_parser("prepare-preferences", help="Select and tokenize pinned Dolci pairs")
     prepare.add_argument("--out", type=Path, required=True)
 
+    commands.add_parser("prefetch-baselines", help="Cache the released checkpoints and MMLU questions")
+
     reference = commands.add_parser("cache-reference", help="Score the fixed SFT preference reference")
     reference.add_argument("--pairs", type=Path, required=True)
     reference.add_argument("--out", type=Path, required=True)
@@ -79,6 +81,9 @@ def main():
         case "prepare-preferences":
             from .preferences import prepare
             prepare(config, args.out)
+        case "prefetch-baselines":
+            from .evaluation import prefetch_baselines
+            prefetch_baselines()
         case "cache-reference":
             from .preferences import cache_reference
             cache_reference(config, args.pairs, args.out, device, dtype)

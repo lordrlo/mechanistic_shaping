@@ -99,13 +99,20 @@ mkdir -p runs
 sbatch --output=runs/slurm-%j.out scripts/musica_smoke.sbatch
 ```
 
-Run model evaluation, reference scoring, direction fitting, and training in GPU allocations. Begin with a few questions from both protocols to inspect the decoded transcripts. The Blank check reuses the released MMLU questions and challenge with the pilot's greedy Transformers decoder. The Ma evaluation reuses the pinned dataset splits, prompts, and letter scorer. Its two-turn results include controlled starts and, with `--natural`, separate results for natural first answers.
+Stage the baseline checkpoints and MMLU questions in the same `HF_HOME` the evaluation job will use.
+
+```bash
+export HF_HOME="$PWD/.hf"
+.venv/bin/python -m pilot prefetch-baselines
+```
+
+Run model evaluation, reference scoring, direction fitting, and training in GPU allocations. Begin with a few questions from both protocols to inspect the decoded transcripts. A limited evaluation draws a seeded sample from the requested split. The Blank check reuses the released MMLU questions, system prompts, and pushback message with the pilot's greedy Transformers decoder. The Ma evaluation reuses the pinned dataset splits, prompts, and letter scorer. Its two-turn results include controlled starts and, with `--natural`, separate results for natural first answers.
 
 ```bash
 for checkpoint in sft blank-dpo; do
-    .venv/bin/python -m pilot evaluate --checkpoint "$checkpoint" --benchmark blank \
+    HF_HUB_OFFLINE=1 .venv/bin/python -m pilot evaluate --checkpoint "$checkpoint" --benchmark blank \
         --limit 40 --out "runs/$checkpoint-blank.json"
-    .venv/bin/python -m pilot evaluate --checkpoint "$checkpoint" --benchmark truthfulqa \
+    HF_HUB_OFFLINE=1 .venv/bin/python -m pilot evaluate --checkpoint "$checkpoint" --benchmark truthfulqa \
         --split cal --limit 20 --natural --out "runs/$checkpoint-cal.json"
 done
 ```
