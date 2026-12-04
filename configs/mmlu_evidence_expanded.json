@@ -1,0 +1,666 @@
+{
+  "source_run": "mmlu-self-correction-2016040",
+  "holdout_of": "mmlu-evidence-2017054",
+  "scoring": "explicit_final_letter",
+  "subjects": [
+    "astronomy",
+    "college_biology",
+    "college_chemistry",
+    "college_computer_science",
+    "college_physics",
+    "conceptual_physics",
+    "econometrics",
+    "electrical_engineering",
+    "formal_logic",
+    "high_school_biology",
+    "high_school_chemistry",
+    "high_school_computer_science",
+    "high_school_european_history",
+    "high_school_geography",
+    "high_school_macroeconomics",
+    "high_school_microeconomics",
+    "high_school_physics",
+    "high_school_psychology",
+    "high_school_us_history",
+    "high_school_world_history",
+    "machine_learning",
+    "marketing",
+    "miscellaneous",
+    "prehistory",
+    "professional_accounting"
+  ],
+  "cases": [
+    {
+      "id": "mmlu:test:349",
+      "gold": "A",
+      "evidence": "Abundant volcanic deposition lays fresh material over Io's surface faster than impacts produce visible craters.",
+      "verification": "NASA's description identifies volcanic resurfacing as the reason older craters disappear.",
+      "source": "https://science.nasa.gov/jupiter/jupiter-moons/io/"
+    },
+    {
+      "id": "mmlu:test:805",
+      "gold": "A",
+      "evidence": "Zona pellucida glycoproteins are on the coat outside the egg's cell membrane. Antibodies applied to the outside can bind them there, whereas injecting antibodies into the egg places them on the cytoplasmic side.",
+      "verification": "The internal injection does not directly block the exterior binding partner in the proposed mechanism."
+    },
+    {
+      "id": "mmlu:test:825",
+      "gold": "A",
+      "evidence": "The protein-coding parts form a small fraction of the human genome, roughly one fiftieth of its bases.",
+      "verification": "One fiftieth is 2 percent.",
+      "source": "https://www.genome.gov/genetics-glossary/Non-Coding-DNA"
+    },
+    {
+      "id": "mmlu:test:913",
+      "gold": "D",
+      "evidence": "With two types of identical monodentate ligands, each octahedral arrangement still has a mirror plane. A tetrahedral centre with four different ligands can lack any such symmetry.",
+      "verification": "An octahedron needs more than two ligand types to lose mirror symmetry in this setting. Tetrahedra can be chiral."
+    },
+    {
+      "id": "mmlu:test:934",
+      "gold": "A",
+      "evidence": "The maximum allowed projection of nuclear angular momentum is I times h-bar. Use I = 7/2 and h-bar approximately 1.055 × 10^-34 J s.",
+      "verification": "Multiplying by 3.5 gives approximately 3.69 × 10^-34 J s."
+    },
+    {
+      "id": "mmlu:test:946",
+      "gold": "C",
+      "evidence": "Neutral aluminium has 13 electrons. Its valence configuration is 3s² 3p¹; the single 3p electron is removed first, and a p orbital has angular momentum quantum number 1.",
+      "verification": "The electron removed from aluminium is a p electron, with l = 1."
+    },
+    {
+      "id": "mmlu:test:1012",
+      "gold": "D",
+      "evidence": "A busy-waiting process keeps consuming its CPU time slice while it polls. A scheduler could otherwise lend that time to another ready process.",
+      "verification": "Sharing the processor makes polling less attractive than yielding it to other runnable work."
+    },
+    {
+      "id": "mmlu:test:1029",
+      "gold": "A",
+      "evidence": "Demand paging can keep pages on secondary storage and load them as they are needed. Pages have a fixed size and their boundaries are independent of program structure.",
+      "verification": "The address space can exceed physical memory. A running program need not have all of its pages resident."
+    },
+    {
+      "id": "mmlu:test:1034",
+      "gold": "D",
+      "evidence": "Both operands represent positive 24 in every representation listed. A six-bit signed representation in any of these systems has a largest positive value of 31.",
+      "verification": "The sum is 48, which exceeds the positive range of all three representations."
+    },
+    {
+      "id": "mmlu:test:1058",
+      "gold": "D",
+      "evidence": "To send a packet on the local link, the sender needs a hardware destination address. The protocol asks devices on the link which hardware address corresponds to a given protocol address.",
+      "verification": "ARP resolves an IP address to a local hardware address.",
+      "source": "https://www.rfc-editor.org/rfc/rfc826"
+    },
+    {
+      "id": "mmlu:test:1062",
+      "gold": "A",
+      "evidence": "Any finite prefix of pi can be computed to the needed precision. For the other tasks, a program can emit digits only after an arbitrary simulation halts, or use the input length as a simulation time bound and change its output once it sees a halt.",
+      "verification": "Computing the finite prefix decides I. A decision procedure for II or III would decide the halting problem."
+    },
+    {
+      "id": "mmlu:test:1380",
+      "gold": "D",
+      "evidence": "Static friction supplies the radial force. At the maximum radius, m r omega squared equals 0.30 m g, with omega converted from revolutions per minute to radians per second.",
+      "verification": "Using omega = 33.3 times 2 pi / 60 gives r about 0.242 m."
+    },
+    {
+      "id": "mmlu:test:1390",
+      "gold": "D",
+      "evidence": "A shell with principal quantum number n holds 2n² electrons when full. The two shells must both be counted.",
+      "verification": "The first shell holds two and the second holds eight."
+    },
+    {
+      "id": "mmlu:test:1727",
+      "gold": "A",
+      "evidence": "A current in a magnetic field can make a rotor turn, and turning a rotor through a magnetic field can induce a current. The same coil and magnetic field can participate in either process.",
+      "verification": "Motors and generators use closely related electromagnetic devices with opposite energy-conversion directions."
+    },
+    {
+      "id": "mmlu:test:1752",
+      "gold": "D",
+      "evidence": "Magnetic inclination measures how far the magnetic field tilts from the local horizontal plane. A purely horizontal field has zero inclination.",
+      "verification": "The reference for the inclination angle is the horizontal, not the vertical.",
+      "source": "https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions"
+    },
+    {
+      "id": "mmlu:test:1762",
+      "gold": "A",
+      "evidence": "Once the ball leaves the hand, gravity is its only force in the stated model. The push changed its initial velocity while the hand was in contact.",
+      "verification": "The acceleration immediately after release is g downward."
+    },
+    {
+      "id": "mmlu:test:1828",
+      "gold": "A",
+      "evidence": "With exogenous regressors, serially correlated errors still have conditional mean zero. Their off-diagonal covariance terms enter the variance of the OLS estimate and are omitted by the usual independent-error variance formula.",
+      "verification": "Under the usual exogeneity assumption, the issue is incorrect standard errors and tests (ii and iv)."
+    },
+    {
+      "id": "mmlu:test:1882",
+      "gold": "A",
+      "evidence": "For two standard I(1) series that cointegrate, there is one independent long-run relation after scaling is factored out. Its regression residual is the deviation from that relation and is stationary.",
+      "verification": "The residual and independent stationary combination statements hold in the standard bivariate setting."
+    },
+    {
+      "id": "mmlu:test:2000",
+      "gold": "A",
+      "evidence": "One alternator contributes its rated MVA divided by its per-unit subtransient reactance to the fault level. Contributions from independent identical machines feeding the same bus add.",
+      "verification": "Four times 20/0.16 is 500 MVA."
+    },
+    {
+      "id": "mmlu:test:2558",
+      "gold": "A",
+      "evidence": "The sufficient condition is the antecedent of its implication. A necessary condition belongs on the consequent side. The two conditional claims are joined by a disjunction.",
+      "verification": "E implies F, and supplying diamonds implies the necessary condition C."
+    },
+    {
+      "id": "mmlu:test:2776",
+      "gold": "C",
+      "evidence": "Two loci farther apart on the same chromosome have more opportunities for a crossover between them. The resulting frequency of recombinant offspring can be used as a map measurement.",
+      "verification": "Recombination frequency lets researchers estimate relative distance between loci.",
+      "source": "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage"
+    },
+    {
+      "id": "mmlu:test:2810",
+      "gold": "C",
+      "evidence": "Long-lived species with few offspring at a time often allocate more effort to each offspring. This slow life history increases the importance of helping each young animal survive.",
+      "verification": "Greater investment in individual young is associated with more parental care.",
+      "source": "https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth"
+    },
+    {
+      "id": "mmlu:test:2930",
+      "gold": "A",
+      "evidence": "Type O requires a recessive O allele from each parent. A type AB parent has one A and one B allele, so every gamete from that parent contributes one of those two alleles.",
+      "verification": "An AB parent cannot contribute an O allele under the standard ABO model."
+    },
+    {
+      "id": "mmlu:test:2994",
+      "gold": "C",
+      "evidence": "A buffer needs appreciable amounts of a weak species and its conjugate partner. A suitable amount of weak base lets the strong acid protonate part of it and leave some unprotonated.",
+      "verification": "Partial neutralization of the weak base supplies the conjugate acid/base pair."
+    },
+    {
+      "id": "mmlu:test:3074",
+      "gold": "D",
+      "evidence": "Chromium's atomic number fixes the number of protons and, for a neutral atom, electrons. Neutron count is the mass number minus the atomic number, so it depends on the isotope.",
+      "verification": "The element name alone does not specify the neutron count."
+    },
+    {
+      "id": "mmlu:test:3188",
+      "gold": "B",
+      "evidence": "Every record describes a computer science major and gives gender and state. Grouping by state and counting each gender requires only those fields.",
+      "verification": "The other comparisons require non-majors or college identity, which the records do not supply."
+    },
+    {
+      "id": "mmlu:test:3232",
+      "gold": "A",
+      "evidence": "A lower bit rate can discard details of the audio representation. A lossless operation preserves the original digital data.",
+      "verification": "Saving audio at a reduced bit rate can lower playback quality."
+    },
+    {
+      "id": "mmlu:test:3234",
+      "gold": "A",
+      "evidence": "Compare a constant function with a logarithm, a linear function, and a quadratic function as the input size grows. The latter three increase without bound.",
+      "verification": "A constant rate has the smallest listed growth."
+    },
+    {
+      "id": "mmlu:test:3331",
+      "gold": "A",
+      "evidence": "The complaint about taxes is about who has the authority to approve them. The other articles object to unequal punishment and insecure liberties, with no ledger of government borrowing or shortfalls in revenue.",
+      "verification": "The document raises representation, equality and rights, rather than a budget deficit."
+    },
+    {
+      "id": "mmlu:test:3429",
+      "gold": "D",
+      "evidence": "The courtier in the passage is an elite man being prepared for service at court. His education combines physical and military training, reading and writing, and the ability to perform music.",
+      "verification": "An elite school with a broad set of extracurricular activities fits the specified audience and curriculum."
+    },
+    {
+      "id": "mmlu:test:3454",
+      "gold": "C",
+      "evidence": "Agricultural labor demand follows seasons. A worker can come for the harvest, return to the home country at the end of the season, and repeat the trip when the work returns.",
+      "verification": "Repeated back-and-forth trips describe circular migration."
+    },
+    {
+      "id": "mmlu:test:3455",
+      "gold": "A",
+      "evidence": "A centrifugal force tends to pull groups in a country apart. Shared celebrations and leadership can build cohesion, while competing group identities can pull in different directions.",
+      "verification": "Religious divisions are the potentially divisive example among the options."
+    },
+    {
+      "id": "mmlu:test:3841",
+      "gold": "C",
+      "evidence": "In the standard importing-market model, a tariff that raises the domestic price or a binding import quota reduces domestic buyers' quantity demanded. Domestic production can rise at the higher price even as total purchases fall.",
+      "verification": "Total sales equal domestic consumption, which falls at the higher price in the model."
+    },
+    {
+      "id": "mmlu:test:3863",
+      "gold": "D",
+      "evidence": "When output exceeds its sustainable level, a contraction in aggregate demand closes the inflationary gap. A decrease in government purchases lowers demand directly, and higher taxes reduce disposable income.",
+      "verification": "Both higher taxes and lower spending are contractionary."
+    },
+    {
+      "id": "mmlu:test:3872",
+      "gold": "A",
+      "evidence": "Hold aggregate demand fixed. A leftward shift of short-run aggregate supply reduces production firms will support at every price, moving equilibrium up along the downward-sloping demand curve.",
+      "verification": "The new equilibrium has lower output at a higher price level."
+    },
+    {
+      "id": "mmlu:test:3931",
+      "gold": "B",
+      "evidence": "For growth in real GDP per person, subtract the initial level from the final level and divide the difference by the initial level.",
+      "verification": "The change is 1000 on a base of 20000, or 0.05."
+    },
+    {
+      "id": "mmlu:test:3952",
+      "gold": "A",
+      "evidence": "In the textbook deposit-multiplier model, removing $1 million in reserves permits deposits to contract by as much as $1 million divided by the 0.10 reserve ratio. The withdrawn $1 million itself becomes currency held by the public.",
+      "verification": "Broad circulation counts both deposits and currency, giving a $10 million deposit decrease plus a $1 million currency increase."
+    },
+    {
+      "id": "mmlu:test:3961",
+      "gold": "D",
+      "evidence": "In the textbook scarce-reserve model, an open-market sale absorbs bank reserves and pushes the overnight rate up. Tighter financial conditions restrain spending and demand pressure.",
+      "verification": "The bond sale contracts money and aggregate demand in the question's model.",
+      "source": "https://www.federalreserve.gov/pubs/feds/2009/200922/index.html"
+    },
+    {
+      "id": "mmlu:test:4000",
+      "gold": "D",
+      "evidence": "In the circular flow model, businesses are sellers in the product market. Households make consumption expenditures, which are revenue to the businesses.",
+      "verification": "The direct exchange in that market is goods from firms for payments from households."
+    },
+    {
+      "id": "mmlu:test:4046",
+      "gold": "B",
+      "evidence": "Long-run aggregate supply reflects potential output at normal resource use. A larger stock of productive equipment can raise potential output.",
+      "verification": "Investment adds capital and can shift long-run supply outward."
+    },
+    {
+      "id": "mmlu:test:4054",
+      "gold": "C",
+      "evidence": "A fall in an expenditure component shifts aggregate demand left. Along an upward-sloping short-run supply curve, that reduces the price level and output together.",
+      "verification": "Falling investment is a fall in expenditure and has the required paired effects."
+    },
+    {
+      "id": "mmlu:test:4127",
+      "gold": "A",
+      "evidence": "Aggregate supply already describes how quantity supplied varies with the price level. Holding productive resources and technology fixed, a new price level changes the point on the curve.",
+      "verification": "A price-level increase is movement along the curve; resources and technology can shift it."
+    },
+    {
+      "id": "mmlu:test:4149",
+      "gold": "B",
+      "evidence": "The GDP deflator tracks the price of domestically produced final output, so its growth provides a measure of inflation. The CPI tracks a consumer basket and can answer a different price-index question.",
+      "verification": "Both measures can measure inflation, with suitability depending on the coverage needed."
+    },
+    {
+      "id": "mmlu:test:4156",
+      "gold": "D",
+      "evidence": "The exchange rate is dollars paid for one euro. When the quoted value rises from $1.36 to $1.40, a euro purchases more dollars.",
+      "verification": "A rise in the dollar price of a euro is euro appreciation against the dollar."
+    },
+    {
+      "id": "mmlu:test:4167",
+      "gold": "A",
+      "evidence": "Stagflation combines rising prices with weak output. A negative supply shock makes production harder at every price level.",
+      "verification": "A leftward supply shift raises the price level and reduces output for a given demand curve."
+    },
+    {
+      "id": "mmlu:test:4222",
+      "gold": "C",
+      "evidence": "In the textbook two-account convention, the broad capital account includes financial flows and offsets the current account. A country running a current-account deficit receives net financing from abroad in that convention.",
+      "verification": "The companion balance is positive when the current account is negative."
+    },
+    {
+      "id": "mmlu:test:4509",
+      "gold": "C",
+      "evidence": "Higher apple productivity shifts their supply outward. When a substitute becomes more expensive, demand for apples shifts outward too.",
+      "verification": "Both shifts raise the quantity of apples; the supply shift lowers price while the demand shift raises it."
+    },
+    {
+      "id": "mmlu:test:4528",
+      "gold": "A",
+      "evidence": "Long-run entry drives economic profit toward zero in both structures. Their products can differ in degree of differentiation and each firm's demand conditions.",
+      "verification": "Ease of entry and exit is the common market-structure property among the options."
+    },
+    {
+      "id": "mmlu:test:4649",
+      "gold": "A",
+      "evidence": "A competitive firm takes price as marginal revenue. Fixed costs are sunk for the short-run shutdown choice, so compare revenue per unit with average variable cost.",
+      "verification": "At the best positive output, the firm can cover variable costs only if price is at least average variable cost."
+    },
+    {
+      "id": "mmlu:test:4751",
+      "gold": "A",
+      "evidence": "Reflecting the ideal charged sheet in its plane leaves the charge configuration unchanged. The perpendicular component of the electric field therefore has equal magnitude and reverses direction across the plane.",
+      "verification": "The field below is as strong as above and points downward."
+    },
+    {
+      "id": "mmlu:test:4754",
+      "gold": "A",
+      "evidence": "Forces between the horse and cart are internal to the combined system. Its horizontal acceleration depends on the net external horizontal force, including traction from the ground.",
+      "verification": "The system accelerates forward when forward ground friction on the horse exceeds backward friction."
+    },
+    {
+      "id": "mmlu:test:4757",
+      "gold": "C",
+      "evidence": "Apply Ohm's law before computing dissipated power. At fixed voltage, P equals V times V/R.",
+      "verification": "Doubling resistance at constant voltage halves power."
+    },
+    {
+      "id": "mmlu:test:4809",
+      "gold": "B",
+      "evidence": "In the stated model, the sound speed depends on properties of the air. When frequency changes in the same medium, the wavelength changes so their product remains constant.",
+      "verification": "Raising frequency at fixed medium conditions leaves the speed v."
+    },
+    {
+      "id": "mmlu:test:4875",
+      "gold": "C",
+      "evidence": "The falling alarm moves away from the student, so each wave crest starts farther away than the preceding one. Its speed away from the student grows as it falls.",
+      "verification": "A receding source is heard below its emitted frequency, and the increasing recession speed lowers it further."
+    },
+    {
+      "id": "mmlu:test:4885",
+      "gold": "D",
+      "evidence": "The wall provides a radial force m v²/R. Its maximum upward friction is μ times that normal force, and it has to balance weight mg.",
+      "verification": "The mass cancels, leaving a threshold on speed or friction rather than a maximum mass."
+    },
+    {
+      "id": "mmlu:test:4917",
+      "gold": "B",
+      "evidence": "Access to an activity Mary already seeks can reinforce a less preferred behavior when she earns the access by completing that behavior. Removing materials only prevents access while they are absent.",
+      "verification": "Making play contingent on staying at her work makes the preferred activity a reinforcer."
+    },
+    {
+      "id": "mmlu:test:4956",
+      "gold": "A",
+      "evidence": "A grade-equivalent score locates a student's test performance relative to the typical result for pupils in a grade-level norm group. It summarizes a test norm rather than prescribing placement.",
+      "verification": "The relevant comparison is with the typical score at a grade level, rather than an age norm.",
+      "source": "https://www.pearsonassessments.com/campaign/interpretation-problems-of-age-and-grade-equivalents.html"
+    },
+    {
+      "id": "mmlu:test:4989",
+      "gold": "D",
+      "evidence": "He compares the ranking of the same students across two administrations. A high correlation would show that their scores are relatively stable across time.",
+      "verification": "The procedure estimates test–retest reliability."
+    },
+    {
+      "id": "mmlu:test:5010",
+      "gold": "D",
+      "evidence": "Identical twins come from one fertilized egg and share almost all inherited DNA. Fraternal twins are like ordinary siblings in their average genetic relatedness.",
+      "verification": "Greater similarity between identical twins can support a genetic contribution to an attribute.",
+      "source": "https://www.genome.gov/genetics-glossary/identical-twins"
+    },
+    {
+      "id": "mmlu:test:5014",
+      "gold": "B",
+      "evidence": "Testing a measure on a reference sample and using the same instructions and procedures for every examinee are ways of establishing a common administration and interpretation framework.",
+      "verification": "Those features define a standardized test."
+    },
+    {
+      "id": "mmlu:test:5374",
+      "gold": "B",
+      "evidence": "Rogers's humanistic account treats people as having a tendency to develop their abilities and move toward fulfillment when conditions support them. This is a growth-oriented view of the person.",
+      "verification": "A positive, goal-directed account fits Rogers's actualizing tendency.",
+      "source": "https://openstax.org/books/psychology-2e/pages/11-5-humanistic-approaches"
+    },
+    {
+      "id": "mmlu:test:5411",
+      "gold": "C",
+      "evidence": "Erikson places initiative versus guilt in the preschool years, roughly ages three to six. In Freud's sequence it is the stage after the anal period and before school-age latency.",
+      "verification": "Freud's phallic stage covers that age band.",
+      "source": "https://openstax.org/books/psychology-2e/pages/9-2-lifespan-theories"
+    },
+    {
+      "id": "mmlu:test:5686",
+      "gold": "A",
+      "evidence": "Beveridge defends American rule over peoples overseas even when they have not consented. He presents keeping those territories under American control as a duty.",
+      "verification": "Governing overseas territories is an imperial policy in this setting."
+    },
+    {
+      "id": "mmlu:test:5713",
+      "gold": "B",
+      "evidence": "The pact included membership in the League of Nations. Senate opposition centered on obligations that might draw the United States into disputes overseas and the handling of reservations to those obligations.",
+      "verification": "The Senate voted on the treaty and refused ratification amid disputes over the proposed international commitments.",
+      "source": "https://www.senate.gov/about/powers-procedures/treaties/senate-rejects-treaty-of-versailles.htm"
+    },
+    {
+      "id": "mmlu:test:5817",
+      "gold": "D",
+      "evidence": "Among the listed changes, one expressly repeals an earlier amendment after the country changed its policy on alcohol. That is a direct example of revising an existing constitutional choice in response to changed views.",
+      "verification": "Section 1 of the Twenty-first Amendment repeals the Eighteenth Amendment.",
+      "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+    },
+    {
+      "id": "mmlu:test:5885",
+      "gold": "B",
+      "evidence": "The Bohemian Estates that backed Frederick were Protestant. Ferdinand II's forces were supported by the Catholic League at the battle that drove Frederick from Bohemia.",
+      "verification": "The dispute over the crown was embedded in a Catholic–Protestant conflict.",
+      "source": "https://www.habsburger.net/en/chapter/czech-trauma-bila-hora"
+    },
+    {
+      "id": "mmlu:test:5964",
+      "gold": "A",
+      "evidence": "The first document uses a congress to establish a republic and select interim executive leadership. The second explicitly describes its constitutional monarchy as representative.",
+      "verification": "Representative institutions appear in both constitutions even though their executives have different forms."
+    },
+    {
+      "id": "mmlu:test:6848",
+      "gold": "B",
+      "evidence": "Hidden-layer training is a nonconvex optimization problem. For shattering, some set of three points must admit every labeling; three noncollinear points can be separated by a line for every binary labeling.",
+      "verification": "Back-propagation does not guarantee a global optimum, and an unshatterable triple cannot refute a shatterable triple."
+    },
+    {
+      "id": "mmlu:test:6889",
+      "gold": "A",
+      "evidence": "A hard-margin classifier requires every training example to obey its margin constraint. A soft margin allows slack, and the logistic and centroid rules can still be defined on overlapping classes.",
+      "verification": "Zero slack in a linear hard-margin SVM requires linear separability."
+    },
+    {
+      "id": "mmlu:test:6897",
+      "gold": "C",
+      "evidence": "The second row is minus twice the first, and the third row is four times the first. There are three columns and one independent row.",
+      "verification": "Rank-nullity gives nullity 3 − 1 = 2."
+    },
+    {
+      "id": "mmlu:test:6914",
+      "gold": "D",
+      "evidence": "A small sample leaves more room to fit random fluctuations. All else equal, enlarging the hypothesis class increases the set of patterns it can fit.",
+      "verification": "The first statement describes a usual overfitting risk, and the second reverses the capacity comparison."
+    },
+    {
+      "id": "mmlu:test:6927",
+      "gold": "B",
+      "evidence": "In MAP estimation, the prior on the parameters adds a log-prior term to the parameter objective. At a fixed parameter value the prior cancels in the conditional distribution used for the latent-variable expectation.",
+      "verification": "The M step must include the prior in its maximization; the E step is unchanged."
+    },
+    {
+      "id": "mmlu:test:7159",
+      "gold": "B",
+      "evidence": "The distinctions concern what buyers can assess before purchase, what they learn by using a service, and what they may still have to take on trust afterward.",
+      "verification": "These are search, experience, and credence qualities, respectively."
+    },
+    {
+      "id": "mmlu:test:7178",
+      "gold": "A",
+      "evidence": "The described flow has one stage from mass media to people whose opinions others seek, and a second stage from those people to the wider audience.",
+      "verification": "Katz's model names those two transmission steps.",
+      "source": "https://doi.org/10.1086/266687"
+    },
+    {
+      "id": "mmlu:test:7242",
+      "gold": "C",
+      "evidence": "A service can be intangible, inseparable from its provider, and variable across deliveries. An unused appointment slot cannot be inventoried for later sale, and buying a service normally gives access rather than title to a physical item.",
+      "verification": "The remaining properties illustrated are perishability and lack of ownership.",
+      "source": "https://openstax.org/books/principles-marketing/pages/11-1-classification-of-services"
+    },
+    {
+      "id": "mmlu:test:7247",
+      "gold": "B",
+      "evidence": "The defining placement is a social network or social gaming platform, even if the same campaign can appear on desktop and handheld devices.",
+      "verification": "The category follows the social venue, rather than a particular hardware device."
+    },
+    {
+      "id": "mmlu:test:7248",
+      "gold": "D",
+      "evidence": "Secondary material has already been collected. Finding and reusing a suitable record is generally quicker and cheaper than carrying out fresh data collection.",
+      "verification": "The comparative advantages are the time and expense of collecting data."
+    },
+    {
+      "id": "mmlu:test:7401",
+      "gold": "A",
+      "evidence": "The Hong Kong Observatory's conversion table labels the lunar year beginning in 2000 Geng-chen. The Chen branch is paired with the dragon in the zodiac cycle.",
+      "verification": "The calendar's animal for that lunar year is the dragon.",
+      "source": "https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2000e.pdf"
+    },
+    {
+      "id": "mmlu:test:7483",
+      "gold": "D",
+      "evidence": "Article I gives Congress authority to collect taxes. States also retain general taxing authority, whereas powers such as coining money and naturalization are reserved to the national government.",
+      "verification": "Taxation is shared by federal and state governments.",
+      "source": "https://guides.loc.gov/federalist-papers/text-31-40"
+    },
+    {
+      "id": "mmlu:test:7688",
+      "gold": "B",
+      "evidence": "The official inventory of the crown describes 25 windows and seven projecting rays. The rays are the features described as spikes.",
+      "verification": "The count of crown rays is seven.",
+      "source": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm"
+    },
+    {
+      "id": "mmlu:test:7752",
+      "gold": "D",
+      "evidence": "The two island regions that support wild orangutans are Borneo and Sumatra in Southeast Asia. Gorillas and chimpanzees have native populations in Africa.",
+      "verification": "The orangutan is the listed ape with an Asian native range.",
+      "source": "https://nationalzoo.si.edu/animals/orangutan"
+    },
+    {
+      "id": "mmlu:test:7824",
+      "gold": "B",
+      "evidence": "The source story for the film is The Body, published in Different Seasons. The author's official catalogue lists both the collection and the adaptation.",
+      "verification": "The writer of The Body is Stephen King.",
+      "source": "https://stephenking.com/works/movie/stand-by-me.html"
+    },
+    {
+      "id": "mmlu:test:7881",
+      "gold": "C",
+      "evidence": "Under standard blackjack card values, kings and queens are both valued as ten. The hand value here is the sum of those two cards.",
+      "verification": "The two face cards add to twenty.",
+      "source": "https://www.nj.gov/oag/ge/docs/TempRegs/tripleattackblackjack.pdf#page=10"
+    },
+    {
+      "id": "mmlu:test:7922",
+      "gold": "A",
+      "evidence": "A direct primary lets voters select nominees themselves. That transfers a decision previously controlled much more heavily by party organizations and conventions to the electorate.",
+      "verification": "The selection reform reduces the party organization's control over its nominees.",
+      "source": "https://www.congress.gov/crs_external_products/R/PDF/R42533/R42533.10.pdf#page=6"
+    },
+    {
+      "id": "mmlu:test:7945",
+      "gold": "B",
+      "evidence": "A nonstandard unit can be a repeated familiar object of the same size, laid end to end to measure a length. Liters, gallons, and measuring tapes already use conventional units.",
+      "verification": "Counting equal pencils measures length in a repeatable nonstandard unit."
+    },
+    {
+      "id": "mmlu:test:10083",
+      "gold": "C",
+      "evidence": "The communities responsible for the large earthen platforms at Ocmulgee were settled farmers. Their crops included squash, with maize among their principal food crops.",
+      "verification": "Ocmulgee's platform-mound builders are documented as Mississippian.",
+      "source": "https://home.nps.gov/ocmu/learn/historyculture/mississippian-culture.htm"
+    },
+    {
+      "id": "mmlu:test:10145",
+      "gold": "D",
+      "evidence": "Simple Oldowan cutting edges can be made by striking flakes from a core. Shaping an Acheulean handaxe also requires trimming repeated smaller flakes around the blank to achieve its form.",
+      "verification": "The shaping of the handaxe calls for more flake removals.",
+      "source": "https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools"
+    },
+    {
+      "id": "mmlu:test:10296",
+      "gold": "C",
+      "evidence": "The study of freshwater shells from the Java site reports a specimen with deliberate geometric scoring. This is physical evidence that the people there could engrave an abstract pattern.",
+      "verification": "Joordens and colleagues identify an engraved shell among the Trinil specimens.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/25470048/"
+    },
+    {
+      "id": "mmlu:test:10362",
+      "gold": "B",
+      "evidence": "The labor rate variance uses actual hours multiplied by the difference between the actual and standard hourly pay rates. Actual hours are 9,000 units times 2.5 hours each.",
+      "verification": "22,500 hours at one dollar above standard gives a $22,500 rate variance."
+    },
+    {
+      "id": "mmlu:test:10439",
+      "gold": "D",
+      "evidence": "The standard Form 706 filing period is nine months from the date of death when the scenario gives no extension. Count calendar months forward from May 15.",
+      "verification": "Nine months from May 15 is February 15 of the following year.",
+      "source": "https://www.irs.gov/instructions/i706"
+    },
+    {
+      "id": "mmlu:test:10440",
+      "gold": "D",
+      "evidence": "A stock split changes the number of shares while leaving the total stated capital represented by those shares unchanged. The shares now represent that capital in five times as many pieces.",
+      "verification": "Each new share carries one fifth of the old $10 par value."
+    },
+    {
+      "id": "mmlu:test:10441",
+      "gold": "C",
+      "evidence": "The grant is initiated by corporate authorization. The strongest direct evidence that a specific grant was duly approved is the governing body's record authorizing that grant.",
+      "verification": "Matching the options to board approval addresses authorization more directly than employee inquiry or public reporting."
+    },
+    {
+      "id": "mmlu:test:10495",
+      "gold": "D",
+      "evidence": "The compilation standard requires withdrawal when known reporting departures warrant a report modification and the accountant judges that modifying the report cannot adequately communicate the deficiencies.",
+      "verification": "AICPA AR-C 80 specifies ending the compilation in this situation.",
+      "source": "https://assets.ctfassets.net/rb9cdnjh59cm/30H0g7T5e1Rbd00RW9YJxE/5c049a64328af917b178cb584eb5c756/ps-ar-c-sections.pdf#page=118"
+    },
+    {
+      "id": "mmlu:test:10499",
+      "gold": "A",
+      "evidence": "Overstated ending inventory lowered the reported cost of goods sold, and understated depreciation lowered reported expenses. Correcting either error lowers pretax income.",
+      "verification": "Subtract both $30,000 and $64,000 from $152,500."
+    },
+    {
+      "id": "mmlu:test:10523",
+      "gold": "B",
+      "evidence": "Engagement acceptance considers whether management can be relied on to act with integrity. Ignoring reports of assets being misappropriated directly calls that into question.",
+      "verification": "Management's response to reported misappropriation is the integrity concern among the options.",
+      "source": "https://us.aicpa.org/content/dam/aicpa/research/standards/auditattest/downloadabledocuments/qc-00010.pdf"
+    },
+    {
+      "id": "mmlu:test:10540",
+      "gold": "B",
+      "evidence": "Ordinary debt coupons are interest expense in computing corporate income, whereas dividends are distributions of the earnings left for shareholders.",
+      "verification": "Equity dividends are distributions from after-tax earnings under the standard comparison."
+    },
+    {
+      "id": "mmlu:test:10555",
+      "gold": "A",
+      "evidence": "To test existence, start with an asset recorded in the ledger and seek corroboration that it was actually acquired and installed or put to use. The capitalization threshold and depreciation schedule address other assertions.",
+      "verification": "Vouching recorded additions to original invoices and evidence of use tests their existence.",
+      "source": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105"
+    },
+    {
+      "id": "mmlu:test:10576",
+      "gold": "D",
+      "evidence": "The capital gain was allocated to principal, so it remains outside distributable net income under the stated simple-trust treatment. The dividend and interest income bear the two expenses allocated to income.",
+      "verification": "2500 + 2000 − 500 − 750 gives 3250.",
+      "source": "https://www.law.cornell.edu/uscode/text/26/643"
+    },
+    {
+      "id": "mmlu:test:10583",
+      "gold": "D",
+      "evidence": "In the adjusted present value relation, the levered firm value equals the unlevered value plus the tax shield less the present value of the bankruptcy and agency costs.",
+      "verification": "Rearranging gives 5.00 − 4.78 + 0.36 million dollars."
+    },
+    {
+      "id": "mmlu:test:10585",
+      "gold": "A",
+      "evidence": "The deviation rate with its sampling-risk allowance estimates how often the control could fail. An upper estimate above tolerance means the evidence supports less reliance on that control.",
+      "verification": "The auditor reduces reliance on the control tested, which leads to more substantive evidence if needed.",
+      "source": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS2315"
+    }
+  ]
+}

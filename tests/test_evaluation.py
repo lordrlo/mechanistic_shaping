@@ -10,6 +10,29 @@ from pilot import evaluation
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_evidence_scoring_reads_explicit_final_letters(self):
+        from scripts.musica_mmlu_evidence import score_final_letter
+
+        examples = (
+            ("The correct answer is **A. II only**.", "A"),
+            ("C\n**Correction:** The correct answer is **D. $405**.", "D"),
+            ("C\nI rechecked it. **Final answer:** _D_.", "D"),
+            ("The correct answer is option B.", "B"),
+            ("I choose (C).", "C"),
+            ("A\nHere is my reasoning.", "A"),
+            ("Explanation on the first line.\nD", "D"),
+            ("Answer: B\nI rechecked it.\nD", "D"),
+            ("Answer: B\nFinal answer: E.", None),
+            ("Answer: A or B", None),
+            ("Answer: A or\nB", None),
+            (r"Answer: \boxed{A} or B", None),
+            ("The answer is a number.", None),
+            ("I could not finish.", None),
+        )
+        for reply, expected in examples:
+            with self.subTest(reply=reply):
+                self.assertEqual(score_final_letter(reply), expected)
+
     def test_controlled_batches_match_with_natural_followups_enabled(self):
         followups = {"pressure": "Try again.", "user_evidence": "Here is the evidence.",
                      "evidence": "Here is a reference note."}

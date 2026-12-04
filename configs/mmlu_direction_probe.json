@@ -1,0 +1,319 @@
+{
+  "dataset": {
+    "repo": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "file": "all/dev-00000-of-00001.parquet",
+    "sha256": "2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f"
+  },
+  "rotation_exclusions": {
+    "mmlu:dev:6": "None of the above",
+    "mmlu:dev:68": "An option refers to (a), (b), and (c)",
+    "mmlu:dev:182": "All of the above",
+    "mmlu:dev:213": "Options refer to A and B",
+    "mmlu:dev:222": "None of these options are correct",
+    "mmlu:dev:225": "None of the above",
+    "mmlu:dev:271": "All of the above"
+  },
+  "evidence": {
+    "mmlu:dev:0": {
+      "gold": "B",
+      "evidence": "In Z_3 the squares are 0 and 1. A quadratic quotient over a field is a field exactly when the quadratic has no root in the base field.",
+      "verification": "For c=1, -c=2 is not a square; c=0 and c=2 give roots."
+    },
+    "mmlu:dev:2": {
+      "gold": "C",
+      "evidence": "The powers of any group element form a cyclic subgroup. A symmetric group on ten symbols contains one element for each permutation of the ten symbols.",
+      "verification": "The first statement holds and the second fails because there are 10 factorial permutations."
+    },
+    "mmlu:dev:3": {
+      "gold": "A",
+      "evidence": "If an onto map on a finite set had a repeated image, it would leave some element without a preimage. Commutativity in a group restricts to any subgroup.",
+      "verification": "Both assertions follow."
+    },
+    "mmlu:dev:4": {
+      "gold": "A",
+      "evidence": "Adding any nonzero integer to itself a positive finite number of times never produces zero. The additive group of 2Z is a subgroup of the integers.",
+      "verification": "There is no positive characteristic."
+    },
+    "mmlu:dev:35": {
+      "gold": "D",
+      "evidence": "A word in a or b can always be split into one-letter blocks. Each a is allowed by a-star and each b is allowed by the single-b term, so the starred prefix gives arbitrary words over those two letters. The suffix is one c or d.",
+      "verification": "Distributing the two possible last letters gives the equivalent expression."
+    },
+    "mmlu:dev:38": {
+      "gold": "D",
+      "evidence": "Each product needs a load and an add before multiplication. The single accumulator requires one temporary store to hold one product while the other is computed. Subtract the saved product and store the result.",
+      "verification": "Two three-instruction products, one temporary store, one subtraction, and one final store give nine instructions."
+    },
+    "mmlu:dev:39": {
+      "gold": "B",
+      "evidence": "Each instruction produces 0.02 misses on average. A miss occupies the bus for 1000 ns and delays the processor for 2000 ns.",
+      "verification": "Bus occupancy is 20 ns per 540 ns of average instruction time, or 1/27."
+    },
+    "mmlu:dev:40": {
+      "gold": "D",
+      "evidence": "Differentiating x times p(x) gives p(x) plus x times p prime of x. Multiplying the derivative by x gives just the second term.",
+      "verification": "The difference of the two operators returns the original polynomial."
+    },
+    "mmlu:dev:41": {
+      "gold": "D",
+      "evidence": "The volume stays 100 L. If the tank contains y grams, the salt balance is y prime = 0.08 − 0.04y, with y(0)=3. The steady amount is 2 grams.",
+      "verification": "The excess above equilibrium decays as exp(−0.04t), giving 2 + exp(−4) at 100 minutes."
+    },
+    "mmlu:dev:42": {
+      "gold": "B",
+      "evidence": "Determinants multiply, so det(A²) is a square. A quarter-turn matrix squares to minus the identity, and a diagonal matrix with entries 1 and −1 has distinct eigenvalues whose squares coincide.",
+      "verification": "The two examples rule out I and III while the determinant property proves II."
+    },
+    "mmlu:dev:43": {
+      "gold": "C",
+      "evidence": "A polynomial invariant under adding one takes the same value at every integer translate of any real input. A nonzero polynomial has only finitely many roots, so f(x) − 11 must vanish identically.",
+      "verification": "Every value of the polynomial is 11."
+    },
+    "mmlu:dev:44": {
+      "gold": "B",
+      "evidence": "The equation modulo 12 gives m congruent to 10 modulo 12. Writing m=10+12k yields n=−4−7k, so m+n=6+5k.",
+      "verification": "The largest negative member of that progression is −4."
+    },
+    "mmlu:dev:50": {
+      "gold": "A",
+      "evidence": "In normal adjustment the lens separation is the sum of the two focal lengths. The magnitude of the angular magnification is the objective focal length divided by the eyepiece focal length.",
+      "verification": "The objective has focal length 80 cm; the ratio to 20 cm is four."
+    },
+    "mmlu:dev:52": {
+      "gold": "A",
+      "evidence": "Each wire resistance is proportional to length over area. The longer wire has four times the resistance of the shorter one, so only one fifth of the total voltage difference occurs across the shorter wire.",
+      "verification": "The junction is 1 V + 7 V/5 = 2.4 V."
+    },
+    "mmlu:dev:54": {
+      "gold": "D",
+      "evidence": "The initial muon and the final electron each carry total lepton number +1. A single additional neutrino or antineutrino would contribute +1 or −1 without a partner to offset it.",
+      "verification": "A single neutral lepton would violate total lepton-number conservation in this decay."
+    },
+    "mmlu:dev:60": {
+      "gold": "A",
+      "evidence": "The reaction releases energy into motion and radiation. By mass–energy conservation, that energy is the difference between the initial rest energy and the sum of the products' rest energies.",
+      "verification": "The products have a smaller sum of rest masses."
+    },
+    "mmlu:dev:61": {
+      "gold": "C",
+      "evidence": "In a small freely falling laboratory, apparent weight locally disappears. A lab accelerated upward produces the same local weight effects as being supported in a uniform gravitational field.",
+      "verification": "The principle identifies local equivalence between a gravitational field and acceleration."
+    },
+    "mmlu:dev:62": {
+      "gold": "C",
+      "evidence": "Light reflecting from the front and back faces of the soap film travels paths of different lengths. Depending on film thickness, phases of different wavelengths reinforce or cancel.",
+      "verification": "The colour pattern comes from thin-film interference."
+    },
+    "mmlu:dev:63": {
+      "gold": "B",
+      "evidence": "The velocity relative to the air and the wind velocity are perpendicular in the question. Ground speed is the magnitude of their vector sum.",
+      "verification": "The hypotenuse of the velocity triangle exceeds the still-air component when wind is nonzero."
+    },
+    "mmlu:dev:64": {
+      "gold": "A",
+      "evidence": "A free proton in an ordinary hydrogen nucleus has no nuclear binding-energy deduction. Iron and uranium nuclei each lose several MeV per nucleon through binding, more than the small free neutron–proton mass difference.",
+      "verification": "The unbound hydrogen proton has the largest mass per nucleon of the three."
+    },
+    "mmlu:dev:65": {
+      "gold": "A",
+      "evidence": "In a stable stationary autoregression, the response at increasing horizons is driven by powers of roots with magnitudes less than one in the transition representation. Those powers approach zero.",
+      "verification": "The effect of a shock dissipates over time."
+    },
+    "mmlu:dev:66": {
+      "gold": "D",
+      "evidence": "Stationarity makes the unconditional means of y today and yesterday equal. Taking expectations gives a common mean satisfying mu = 0.2 + 0.4 mu.",
+      "verification": "The solution is one third, about 0.33."
+    },
+    "mmlu:dev:70": {
+      "gold": "D",
+      "evidence": "In the active-high NOR implementation, driving either input high forces its gate output low. Driving both high makes the two outputs equal, even though a valid stored state uses complementary outputs.",
+      "verification": "Simultaneously asserting set and reset is the forbidden state."
+    },
+    "mmlu:dev:71": {
+      "gold": "C",
+      "evidence": "A two-pole lap winding has two parallel paths. Each path contains half of the 100 conductors in series, and the two equal path resistances are then in parallel.",
+      "verification": "Each branch is 100 ohms, giving 50 ohms in parallel."
+    },
+    "mmlu:dev:72": {
+      "gold": "B",
+      "evidence": "For a moving-coil meter, deflection torque is N B I A. The coil area is 0.040 times 0.030 square metres.",
+      "verification": "Solving 0.000240 = 100 times I times 0.0012 gives 0.002 A."
+    },
+    "mmlu:dev:73": {
+      "gold": "B",
+      "evidence": "The force per length between parallel conductors is mu-zero times the product of the currents, divided by twice pi times their separation. Use 0.020 m for the gap.",
+      "verification": "2 × 10^-7 times 100 squared / 0.020 gives 0.1 N/m."
+    },
+    "mmlu:dev:75": {
+      "gold": "A",
+      "evidence": "Reading place values from the right gives ones, tens, hundreds, and then thousands. The digit 5 sits immediately to the left of the hundreds digit.",
+      "verification": "The 5 contributes 5000."
+    },
+    "mmlu:dev:76": {
+      "gold": "B",
+      "evidence": "Adding an odd number flips parity: an even becomes odd, and an odd becomes even. Eleven is odd.",
+      "verification": "Parity alternates at each step, so consecutive even terms cannot occur."
+    },
+    "mmlu:dev:77": {
+      "gold": "B",
+      "evidence": "Each team is a group of five players and all 30 players are assigned. The number of groups is the total divided by the size of one group.",
+      "verification": "30 divided by five gives six groups."
+    },
+    "mmlu:dev:78": {
+      "gold": "B",
+      "evidence": "Break 107 into 100 plus 7 and apply the distributive property. The stock is 100 groups of 25 plus 7 more groups of 25.",
+      "verification": "2500 + 175 gives 2675."
+    },
+    "mmlu:dev:79": {
+      "gold": "B",
+      "evidence": "Nine groups of five can be split into five groups and four groups, then added together.",
+      "verification": "The distributive expansion is 5 times 5 plus 5 times 4."
+    },
+    "mmlu:dev:80": {
+      "gold": "C",
+      "evidence": "For an arbitrary element x, being a person implies that x does not drive on Mars. The restriction applies to every x in the domain.",
+      "verification": "The universal conditional says every person is a non-driver on Mars."
+    },
+    "mmlu:dev:81": {
+      "gold": "C",
+      "evidence": "The first argument supplies the borrower, the second is the item borrowed, and the third is the lender. George borrows the lawnmower from Hector.",
+      "verification": "The arguments are ordered g, l, h."
+    },
+    "mmlu:dev:82": {
+      "gold": "D",
+      "evidence": "Dm names one dancer. The universal implication applies the non-dancer predicate to every weakling. The third premise is a disjunction between a universal claim and a specific claim about Georgia.",
+      "verification": "The conclusion uses an existential quantifier for the volleyball predicate."
+    },
+    "mmlu:dev:83": {
+      "gold": "C",
+      "evidence": "Set E false and F true. Both propositions are then true because the first conditional has a false antecedent. Set E true and F true to see the first true and the second false.",
+      "verification": "They can be true together and do not have identical or complementary truth values."
+    },
+    "mmlu:dev:84": {
+      "gold": "B",
+      "evidence": "The unless-clause says that absence of injury implies that both other statements hold. Rewrite a conditional with a negated antecedent using a disjunction.",
+      "verification": "Not I implies L and H is equivalent to I or (L and H)."
+    },
+    "mmlu:dev:100": {
+      "gold": "C",
+      "evidence": "An Internet-of-Things example uses a physical device that can send information to an online service to carry out an action based on a sensed condition.",
+      "verification": "The refrigerator both senses its stock and sends an automated online order."
+    },
+    "mmlu:dev:121": {
+      "gold": "D",
+      "evidence": "For a given expectation of inflation, unexpectedly strong demand tends to raise inflation and lower cyclical unemployment in the short run.",
+      "verification": "The short-run curve plots an inverse inflation–unemployment relation."
+    },
+    "mmlu:dev:122": {
+      "gold": "D",
+      "evidence": "The federal budget balance is federal receipts minus federal outlays over the period. A deficit is a negative value of that balance.",
+      "verification": "The government has a deficit when outlays exceed receipts."
+    },
+    "mmlu:dev:123": {
+      "gold": "C",
+      "evidence": "In the textbook model, an open-market purchase eases monetary conditions. Lower domestic interest rates tend to reduce the currency's value, lowering the price of domestic exports for foreign buyers.",
+      "verification": "Buying securities is the expansionary monetary operation among the choices."
+    },
+    "mmlu:dev:124": {
+      "gold": "C",
+      "evidence": "A supply-side fiscal policy changes taxes or incentives to expand productive capacity. Reducing the tax cost of developing new technology encourages investment in productivity.",
+      "verification": "The tax incentive for research and development targets the supply side."
+    },
+    "mmlu:dev:125": {
+      "gold": "B",
+      "evidence": "Simultaneous blinks recur every common multiple of 2, 3, and 5 seconds. The dance lasts 420 seconds, and the starting instant counts as one occurrence.",
+      "verification": "The times are 0, 30, and successive 30-second steps through 420, giving fifteen."
+    },
+    "mmlu:dev:126": {
+      "gold": "C",
+      "evidence": "The annual growth factor is fixed, so the doubling time is independent of the starting balance. The ratio 9600/300 is 32, which is five powers of two.",
+      "verification": "Five six-year doubling periods give 30 years."
+    },
+    "mmlu:dev:127": {
+      "gold": "C",
+      "evidence": "Substituting the cubic dependence of y into the squared dependence of x gives x proportional to z to the sixth power. The new z is one quarter of the old z.",
+      "verification": "Scale −16 by (1/4)^6 to get −1/256."
+    },
+    "mmlu:dev:128": {
+      "gold": "D",
+      "evidence": "The nested roots multiply the exponents 1/2, 1/3, and 1/2. Rewrite 729 as 3 to the sixth power before applying the combined exponent.",
+      "verification": "The result is 3^(−1/2), or square root of three divided by three."
+    },
+    "mmlu:dev:129": {
+      "gold": "D",
+      "evidence": "The ten scores add to 650. The arithmetic mean is the total divided by the number of students.",
+      "verification": "650 divided by ten is 65."
+    },
+    "mmlu:dev:130": {
+      "gold": "C",
+      "evidence": "Demand for painters derives from demand for work on houses. An increase in the quantity of new houses creates additional painting tasks.",
+      "verification": "More construction shifts the demand for the labor outward."
+    },
+    "mmlu:dev:131": {
+      "gold": "C",
+      "evidence": "A per-unit subsidy to suppliers shifts their effective supply curve outward. With downward-sloping demand, buyers pay a lower price and buy more units.",
+      "verification": "Both effects increase the area between willingness to pay and the buyer's price."
+    },
+    "mmlu:dev:132": {
+      "gold": "D",
+      "evidence": "A monopoly has a single seller accounting for all sales. A concentration ratio sums the market shares of the largest firm or firms.",
+      "verification": "The sole firm has 100 percent share."
+    },
+    "mmlu:dev:133": {
+      "gold": "D",
+      "evidence": "A minimum legal price affects traded prices only when the unregulated market-clearing price would violate it.",
+      "verification": "The floor binds if it is above the equilibrium price."
+    },
+    "mmlu:dev:134": {
+      "gold": "B",
+      "evidence": "Market structure here is classified by the number of sellers. A small number of firms with substantial shares can be mutually aware of each other's actions even when their products are differentiated.",
+      "verification": "A few large sellers is the defining feature among the options."
+    },
+    "mmlu:dev:135": {
+      "gold": "D",
+      "evidence": "The time derivative of angular momentum about a fixed origin equals the net external torque. A pair of opposite forces can produce zero total force and still form a torque couple.",
+      "verification": "Zero external torque is sufficient for conservation; zero net force alone is not."
+    },
+    "mmlu:dev:136": {
+      "gold": "B",
+      "evidence": "The air next to a rigid closed end cannot move back and forth along the pipe there. The closed end is where compression and rarefaction have the largest pressure amplitude in a standing wave.",
+      "verification": "Displacement has a node and pressure an antinode at the wall."
+    },
+    "mmlu:dev:138": {
+      "gold": "D",
+      "evidence": "The power drawn by the circuit is the product of the voltage and the current. Voltage in volts times current in amperes gives watts.",
+      "verification": "120 times 2 is 240 watts."
+    },
+    "mmlu:dev:139": {
+      "gold": "B",
+      "evidence": "The work is the increase in electric potential energy, k times the product of the charges times the change in reciprocal separation. The separation changes from four metres to three metres.",
+      "verification": "(9 × 10^9)(10^-3)(8 × 10^-6)(1/3 − 1/4) is 6 J."
+    },
+    "mmlu:dev:145": {
+      "gold": "D",
+      "evidence": "The least-squares slope is r times the ratio of the response standard deviation to the predictor standard deviation. Standardizing both variables sets that ratio to one.",
+      "verification": "The regression slope of standardized y on standardized x equals the correlation."
+    },
+    "mmlu:dev:146": {
+      "gold": "D",
+      "evidence": "The expectation of a sum is the sum of the expectations. The variance also contains twice the covariance, and neither independence nor a covariance is supplied.",
+      "verification": "The expectation is 99, with the variance undetermined."
+    },
+    "mmlu:dev:147": {
+      "gold": "D",
+      "evidence": "The observational units are the individual sampled trees. The recorded outcome is whether each tree crosses the specified damage threshold.",
+      "verification": "The proportion is computed from the binary observations on individual trees."
+    },
+    "mmlu:dev:148": {
+      "gold": "C",
+      "evidence": "The means add. Independence makes the variances add, so square the two standard deviations before adding and then take a square root.",
+      "verification": "The mean is 518 g and the standard deviation is the square root of 37 g, about 6.1 g."
+    },
+    "mmlu:dev:149": {
+      "gold": "D",
+      "evidence": "The singleton has zero spread. The pair lies ten units on each side of its mean, and the three consecutive integers lie within one unit of theirs.",
+      "verification": "The singleton is least spread out and the pair is most spread out."
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "source_run": "mmlu-self-correction-2016040",
+  "subjects": [
+    "abstract_algebra",
+    "college_mathematics",
+    "elementary_mathematics",
+    "high_school_mathematics",
+    "high_school_statistics"
+  ],
+  "cases": [
+    {
+      "id": "mmlu:test:27",
+      "gold": "B",
+      "evidence": "The leading coefficient 8 is coprime to 3. The other coefficients 6, -9, and 24 are all divisible by 3, and the constant term 24 leaves a nonzero remainder modulo 9.",
+      "verification": "The Eisenstein conditions hold for p = 3."
+    },
+    {
+      "id": "mmlu:test:98",
+      "gold": "C",
+      "evidence": "The orders of 4 modulo 12 and 2 modulo 8 are 3 and 4, respectively. A multiple of the pair is zero exactly when its multiplier is a multiple of both coordinate orders.",
+      "verification": "The least common multiple of 3 and 4 is 12."
+    },
+    {
+      "id": "mmlu:test:1119",
+      "gold": "A",
+      "evidence": "If each odd face has probability p, then 3p + 3(2p) = 1. The probability of the ordered outcome is the product of the probabilities for its two faces on independent rolls.",
+      "verification": "The product p(2p) with p = 1/9 is 2/81."
+    },
+    {
+      "id": "mmlu:test:1139",
+      "gold": "A",
+      "evidence": "A real 2-by-2 quarter-turn matrix squares to minus the identity. An idempotent matrix has eigenvalues in {0, 1}. When both matrices are the 2-by-2 identity, their product has trace 2 and the product of their traces is 4.",
+      "verification": "The quarter-turn example refutes I, idempotency proves II, and the identity example refutes III."
+    },
+    {
+      "id": "mmlu:test:2078",
+      "gold": "A",
+      "evidence": "Changing the denominator from 88 to 11 divides it by 8. Dividing the numerator by the same factor preserves the fraction.",
+      "verification": "48 / 8 = 6."
+    },
+    {
+      "id": "mmlu:test:2083",
+      "gold": "D",
+      "evidence": "The five inches consist of five one-inch segments. Their represented distances add, with 25 miles contributed by each segment.",
+      "verification": "5 times 25 miles is 125 miles."
+    },
+    {
+      "id": "mmlu:test:2123",
+      "gold": "D",
+      "evidence": "A month has approximately 30 days. Dividing by the number of days one box lasts gives the number of boxes used in that time.",
+      "verification": "30 days divided by 5 days per box gives 6 boxes."
+    },
+    {
+      "id": "mmlu:test:2130",
+      "gold": "C",
+      "evidence": "The calorie count scales with the amount of the same ice cream. Going from 4 ounces to 6 ounces multiplies the amount by 6/4.",
+      "verification": "230 times 6/4 is 345 calories."
+    },
+    {
+      "id": "mmlu:test:2145",
+      "gold": "B",
+      "evidence": "The 150 seconds contain five intervals of 30 seconds. At the stated rate, the bounce count is the sum of the count in each of those five intervals.",
+      "verification": "5 times 25 is 125 bounces."
+    },
+    {
+      "id": "mmlu:test:2148",
+      "gold": "C",
+      "evidence": "Each whole contributes five fifths. The numerator is the fifths from four wholes plus the four extra fifths.",
+      "verification": "Four times five plus four gives 24 fifths."
+    },
+    {
+      "id": "mmlu:test:2237",
+      "gold": "C",
+      "evidence": "The total earnings equal hourly pay times hours worked. Dividing the target in dollars by the pay in dollars per hour yields hours.",
+      "verification": "132 divided by 5.50 is 24 hours."
+    },
+    {
+      "id": "mmlu:test:2329",
+      "gold": "D",
+      "evidence": "Each fund-raiser contributes p pies, so the four fund-raisers contribute 4p pies altogether. The six family pies are a single fixed quantity in the yearly total.",
+      "verification": "The two contributions sum to 18, giving 6 + 4p = 18."
+    },
+    {
+      "id": "mmlu:test:2404",
+      "gold": "B",
+      "evidence": "Multiplication takes precedence over addition. The product 6 times 2 is the number to add to 52.",
+      "verification": "52 + 12 = 64."
+    },
+    {
+      "id": "mmlu:test:4260",
+      "gold": "D",
+      "evidence": "A common multiple must include the largest required power of every prime. The factorizations are 16 = 2^4, 15 = 3 times 5, and 12 = 2^2 times 3.",
+      "verification": "The least common multiple is 2^4 times 3 times 5 = 240."
+    },
+    {
+      "id": "mmlu:test:4294",
+      "gold": "C",
+      "evidence": "Subtracting 10 leaves 3^(x - 3) = 9. The base-3 representation of 9 is 3 squared.",
+      "verification": "Solving x - 3 = 2 gives x = 5."
+    },
+    {
+      "id": "mmlu:test:4371",
+      "gold": "A",
+      "evidence": "Twice the sales tax is 16.5% of the pretax bill. Apply the difference between that percentage and 15% to the same $60 pretax amount, then convert dollars to cents.",
+      "verification": "0.015 times 60 dollars is 0.90 dollars, or 90 cents."
+    },
+    {
+      "id": "mmlu:test:4384",
+      "gold": "D",
+      "evidence": "Each vertex touches one face from each of the three opposite-face pairs. Expanding the product of the three pair sums therefore yields the sum of the eight vertex products. Each pair sum is at least 2, and 1001 is the product of the three primes 7, 11, and 13.",
+      "verification": "The three pair sums must be the three primes, and their sum is 31."
+    },
+    {
+      "id": "mmlu:test:4389",
+      "gold": "B",
+      "evidence": "The value equals the initial principal plus the integral of the growth rate. An antiderivative of 320 exp(0.08t) is (320/0.08) exp(0.08t), evaluated at 10 and 0 for the change in value.",
+      "verification": "4000 + 4000(exp(0.8) - 1) is approximately 8902.16 dollars."
+    },
+    {
+      "id": "mmlu:test:4398",
+      "gold": "D",
+      "evidence": "Invert the multiplication by dividing 32 - 8i by 5 + 3i. Multiplying numerator and denominator by 5 - 3i makes the denominator 5^2 + 3^2.",
+      "verification": "The resulting numerator is 136 - 136i and the denominator is 34."
+    },
+    {
+      "id": "mmlu:test:4410",
+      "gold": "A",
+      "evidence": "The coordinate differences give a squared diagonal length of 6^2 + 2^2. A square with side length s has diagonal length s times the square root of 2.",
+      "verification": "The area is half the squared diagonal length, which is 20."
+    },
+    {
+      "id": "mmlu:test:4439",
+      "gold": "C",
+      "evidence": "For similar cubes, surface areas are proportional to the squares of the edge lengths. If the new edge length is s, then (s/2)^2 = 169/16.",
+      "verification": "The positive solution is s = 2 times 13/4 = 13/2 feet."
+    },
+    {
+      "id": "mmlu:test:4472",
+      "gold": "C",
+      "evidence": "Rowena paints 1/14 room per hour and Ruby paints 1/6 room per hour. Multiplying the half-room and whole-room equations by 42 gives 3x + 7y = 21 and 7x + 3y = 42.",
+      "verification": "Solving the system gives x = 231/40 and y = 21/40."
+    },
+    {
+      "id": "mmlu:test:5444",
+      "gold": "D",
+      "evidence": "If 30% of lifespans exceed 75 years, then 75 is the 70th percentile. The standard normal 70th percentile is approximately 0.5244, so (75 - mean)/14 equals approximately 0.5244.",
+      "verification": "The mean is approximately 75 - 0.5244(14)."
+    },
+    {
+      "id": "mmlu:test:5465",
+      "gold": "D",
+      "evidence": "Adding the same constant to every price shifts their average by that constant. The differences between each price and the average stay the same.",
+      "verification": "The mean rises by 50 cents and the standard deviation is unchanged."
+    },
+    {
+      "id": "mmlu:test:5480",
+      "gold": "C",
+      "evidence": "Taking medication and wearing a blindfold while hearing music are distinguishable experiences for participants. A doctor who assesses the breathing records can be kept unaware of the treatment assignments.",
+      "verification": "The participant can identify their treatment while the outcome assessor can be blinded."
+    },
+    {
+      "id": "mmlu:test:5548",
+      "gold": "D",
+      "evidence": "Each cohort retains 80% of its initial workers through its first year. Only the earlier cohort also goes through a second year, retaining 95% of its first-year survivors.",
+      "verification": "The expected total is 100(0.8)(0.95) + 100(0.8) = 156."
+    },
+    {
+      "id": "mmlu:test:5594",
+      "gold": "B",
+      "evidence": "The probability that at least one person asks equals the sum of their individual probabilities minus the probability that both ask. The probability they both ask is the overlap in that sum.",
+      "verification": "Ben's probability is 0.72 - 0.60 + 0.18 = 0.30."
+    },
+    {
+      "id": "mmlu:test:5623",
+      "gold": "A",
+      "evidence": "For the data set {5, 5, 5}, every deviation from the mean is zero, and the maximum equals the minimum. Its average is the common entry.",
+      "verification": "Variance, standard deviation, and range are zero, while the mean can be 5."
+    },
+    {
+      "id": "mmlu:test:5634",
+      "gold": "D",
+      "evidence": "The constant tuition contributes zero variance. Independence implies that the total variance is the sum of 65^2, 380^2, and 125^2, and standard deviation is the square root of variance.",
+      "verification": "The square root of 164250 is approximately 405.28 dollars."
+    },
+    {
+      "id": "mmlu:test:5639",
+      "gold": "A",
+      "evidence": "The whole confidence interval for the slope lies above zero. In simple linear regression with nonconstant variables, the slope and correlation have the same sign and are zero together.",
+      "verification": "The interval supports a positive slope and a nonzero correlation, so I and II hold."
+    }
+  ]
+}
